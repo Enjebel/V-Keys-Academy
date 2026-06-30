@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+  <title id="title">Piano keys visual</title>
+  <desc id="desc">A stylized premium piano keyboard and music learning visual for V & Keys Academy.</desc>
+  <rect width="900" height="760" rx="28" fill="#050505"/>
+  <path d="M74 144h752v354c0 45-36 82-82 82H156c-45 0-82-36-82-82V144Z" fill="#101010" stroke="#242424" stroke-width="2"/>
+  <path d="M74 144h752v78H74z" fill="#58B8F6"/>
+  <path d="M111 250h678v268c0 18-15 33-33 33H144c-18 0-33-15-33-33V250Z" fill="#f7f7f7"/>
+  <g fill="#0A0A0A">
+    <path d="M160 250h34v166h-34z"/>
+    <path d="M230 250h34v166h-34z"/>
+    <path d="M356 250h34v166h-34z"/>
+    <path d="M426 250h34v166h-34z"/>
+    <path d="M496 250h34v166h-34z"/>
+    <path d="M622 250h34v166h-34z"/>
+    <path d="M692 250h34v166h-34z"/>
+  </g>
+  <g stroke="#d7d7d7" stroke-width="2">
+    <path d="M178 250v300"/>
+    <path d="M256 250v300"/>
+    <path d="M334 250v300"/>
+    <path d="M412 250v300"/>
+    <path d="M490 250v300"/>
+    <path d="M568 250v300"/>
+    <path d="M646 250v300"/>
+    <path d="M724 250v300"/>
+  </g>
+  <g fill="none" stroke="#58B8F6" stroke-width="4" stroke-linecap="round">
+    <path d="M228 636c68-84 136-84 204 0s136 84 204 0"/>
+    <path d="M268 668c48-58 96-58 144 0s96 58 144 0"/>
+  </g>
+  <g fill="#fff" font-family="Montserrat, Arial, sans-serif" text-anchor="middle">
+    <text x="450" y="99" font-size="38" font-weight="900">V&amp;KEYS</text>
+    <text x="450" y="128" font-size="15" font-weight="700">ACADEMY</text>
+  </g>
+</svg>
