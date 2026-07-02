@@ -61,3 +61,81 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+
+
+
+
+// ==========================================================================
+  // CAROUSEL ENGINE CODE MODULE
+  // ==========================================================================
+  const track = document.querySelector("[data-carousel-track]");
+  const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+  const prevBtn = document.querySelector("[data-carousel-prev]");
+  const nextBtn = document.querySelector("[data-carousel-next]");
+  const indicatorsContainer = document.querySelector("[data-carousel-indicators]");
+  
+  if (track && slides.length > 0) {
+    let currentIndex = 0;
+    let autoSlideInterval;
+
+    // Build dots on setup dynamically
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.classList.add("carousel-dot");
+      if (index === 0) dot.classList.add("active");
+      dot.setAttribute("aria-label", `Aller à l'image ${index + 1}`);
+      indicatorsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(indicatorsContainer.querySelectorAll(".carousel-dot"));
+
+    const updateSliderState = (index) => {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+      currentIndex = index;
+    };
+
+    const nextSlide = () => {
+      let nextIndex = currentIndex + 1;
+      if (nextIndex >= slides.length) nextIndex = 0;
+      updateSliderState(nextIndex);
+    };
+
+    const prevSlide = () => {
+      let prevIndex = currentIndex - 1;
+      if (prevIndex < 0) prevIndex = slides.length - 1;
+      updateSliderState(prevIndex);
+    };
+
+    // Click Handlers
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetAutoRotation();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetAutoRotation();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        updateSliderState(index);
+        resetAutoRotation();
+      });
+    });
+
+    // Auto running parameters
+    const startAutoRotation = () => {
+      autoSlideInterval = setInterval(nextSlide, 5000); // Transitions safely every 5s
+    };
+
+    const resetAutoRotation = () => {
+      clearInterval(autoSlideInterval);
+      startAutoRotation();
+    };
+
+    startAutoRotation();
+  }

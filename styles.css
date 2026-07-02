@@ -520,9 +520,119 @@ section {
   color: var(--color-cyan-cyan);
 }
 
+
+
+/* ==========================================================================
+   DYNAMIC IMAGE CAROUSEL ARCHITECTURE
+   ========================================================================== */
+
+.carousel-section {
+  padding: 40px 6% !important;
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Control Elements */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark-main);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.25s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--color-cyan-cyan);
+  color: var(--color-white);
+  border-color: var(--color-cyan-cyan);
+}
+
+.carousel-arrow.prev { left: 15px; }
+.carousel-arrow.next { right: 15px; }
+
+/* Dot Nav Panel */
+.carousel-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-dot.active {
+  background: var(--color-cyan-cyan);
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .carousel-section {
+    padding: 20px 24px !important;
+  }
+  .carousel-slide {
+    aspect-ratio: 4 / 3; /* More vertical real estate on small phones */
+  }
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}
+
 /* System Global Footer */
 .site-footer {
-  background-color: #050609;
+  background-color:black;
   color: var(--text-light-muted);
   padding: 60px 6%;
   display: grid;
@@ -573,6 +683,56 @@ section {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   FOOTER SOCIAL MEDIA ICON ARCHITECTURE
+   ========================================================================== */
+
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-dark);
+  border-radius: 50%;
+  color: var(--text-light-muted) !important;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover State Transformation to Deep Cyan Accent */
+.footer-socials a:hover {
+  background-color: var(--color-cyan-cyan);
+  color: var(--color-white) !important;
+  border-color: var(--color-cyan-cyan);
+  transform: translateY(-3px);
+}
+
+/* Structural Alignment Adjustments for Responsive Breakpoints */
+@media (max-width: 968px) {
+  .footer-socials {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-socials {
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+  }
 }
 
 /* ==========================================================================
